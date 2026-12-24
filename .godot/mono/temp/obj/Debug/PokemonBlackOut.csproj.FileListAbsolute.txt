@@ -1,0 +1,17 @@
+/Users/butane/pokemon-black-out/.godot/mono/temp/bin/Debug/PokemonBlackOut.deps.json
+/Users/butane/pokemon-black-out/.godot/mono/temp/bin/Debug/PokemonBlackOut.runtimeconfig.json
+/Users/butane/pokemon-black-out/.godot/mono/temp/bin/Debug/PokemonBlackOut.dll
+/Users/butane/pokemon-black-out/.godot/mono/temp/bin/Debug/PokemonBlackOut.pdb
+/Users/butane/pokemon-black-out/.godot/mono/temp/bin/Debug/GodotSharp.dll
+/Users/butane/pokemon-black-out/.godot/mono/temp/bin/Debug/GodotSharpEditor.dll
+/Users/butane/pokemon-black-out/.godot/mono/temp/obj/Debug/PokemonBlackOut.csproj.AssemblyReference.cache
+/Users/butane/pokemon-black-out/.godot/mono/temp/obj/Debug/PokemonBlackOut.GeneratedMSBuildEditorConfig.editorconfig
+/Users/butane/pokemon-black-out/.godot/mono/temp/obj/Debug/PokemonBlackOut.AssemblyInfoInputs.cache
+/Users/butane/pokemon-black-out/.godot/mono/temp/obj/Debug/PokemonBlackOut.AssemblyInfo.cs
+/Users/butane/pokemon-black-out/.godot/mono/temp/obj/Debug/PokemonBlackOut.csproj.CoreCompileInputs.cache
+/Users/butane/pokemon-black-out/.godot/mono/temp/obj/Debug/PokemonB.D0DDEF49.Up2Date
+/Users/butane/pokemon-black-out/.godot/mono/temp/obj/Debug/PokemonBlackOut.dll
+/Users/butane/pokemon-black-out/.godot/mono/temp/obj/Debug/refint/PokemonBlackOut.dll
+/Users/butane/pokemon-black-out/.godot/mono/temp/obj/Debug/PokemonBlackOut.pdb
+/Users/butane/pokemon-black-out/.godot/mono/temp/obj/Debug/PokemonBlackOut.genruntimeconfig.cache
+/Users/butane/pokemon-black-out/.godot/mono/temp/obj/Debug/ref/PokemonBlackOut.dll

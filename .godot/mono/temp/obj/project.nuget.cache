@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "MEkBpFgHhtg=",
+  "success": true,
+  "projectFilePath": "/Users/butane/pokemon-black-out/PokemonBlackOut.csproj",
+  "expectedPackageFiles": [
+    "/Users/butane/.nuget/packages/godot.sourcegenerators/4.8.0/godot.sourcegenerators.4.8.0.nupkg.sha512",
+    "/Users/butane/.nuget/packages/godotsharp/4.8.0/godotsharp.4.8.0.nupkg.sha512",
+    "/Users/butane/.nuget/packages/godotsharpeditor/4.8.0/godotsharpeditor.4.8.0.nupkg.sha512"
+  ],
+  "logs": []
+}
