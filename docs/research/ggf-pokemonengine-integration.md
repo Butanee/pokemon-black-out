@@ -2,7 +2,7 @@
 
 - 研究日期：2026-12-28
 - 对应票据：[Wayfinder #14](https://github.com/Butanee/pokemon-black-out/issues/14)
-- 证据范围：上游 Git 引用、源码和文档，本仓 `origin/main` 的 `f115348`，本机获准读取的 PokemonEngine B358 样例说明及项目声明。仅静态核查。
+- 证据范围：上游 Git 引用、源码和文档，本仓 `origin/main` 的 `f115348`，本机获准读取的 PokemonEngine B358/B359 工作树文档（B359 `f9d13805`）及项目声明。仅静态核查；B359 的本地三模式尚未在本作环境构建或运行验证。
 
 ## 结论摘要
 
@@ -26,23 +26,23 @@
 
 ## PokemonEngine 边界
 
-本机证据均相对获准的 B358 工作树。只列定位与结论，不附本机路径、私有实现或数据。
+本机证据均相对获准的 B358/B359 工作树。只列定位与结论，不附本机路径、私有实现或数据。
 
 - `samples/godot/PbeGodot.csproj:1–9` 使用 4.8.0 / net10.0，引用 Core。`src/PBE.Core/PBE.Core.csproj:1–3` 使用 net10.0，声明 IsAotCompatible，引用 Data。`src/PBE.Data/PBE.Data.csproj:1–13` 使用 net10.0，嵌入本地化 JSON。该声明不能证明整条依赖链已通过 AOT 或导出。
-- `samples/godot/README.md:1–18,63` 限定 SDK v1 为 host-only 的普通 ESS 单打，单活席。Mega、Z、Tera、Dynamax、能量、双打、Raid、SOS 均不能由此推定可用。旧原生样例与有限 SDK 的能力须分开评估。认证与传输由游戏负责。
-- 建议由本作宿主适配器独占 SQLite、引擎会话、快照、恢复和结算。单机可同进程。联机由宿主校验身份、席位与请求有效性后提交指令，按观察者生成可见视图和事件 DTO。客户端只发选择，拒绝直接暴露 SDK 提交入口或完整快照。
+- `docs/godot-sdk.md`（B359 工作树 `f9d13805`）显示 SDK v1 仍为 **host-only**，不是联网多人接口。旧 `setup()`/`setup_from_showdown()` 仍创建普通 ESS 单打；新增纯单机固定布局 `setup_local()`/`setup_local_from_showdown()` 已覆盖：`doubles`（普通 ESS 两席：1 真人控制己方两席，敌方两席由 AI 驱动）、`horde`（1 真人 vs 5 AI 群战，敌方恰 5 只且无替补）、`raid`（1 真人 + 3 AI 队友 vs AI Boss 的单机四席 Raid，轮限可配 1–1000，默认 10）。公开仓库 `main` 尚未包含 B359；当前能力来自本机 B359 工作树文档，未在本作环境实测。网络多人、真人混合 Raid、任意 controllers/玩家数/AI 开关、Mega/Z/Tera/Dynamax 或能量通用编排、SOS、自定义能力/道具/招式仍未覆盖；本地 Raid 不声称官方完整 Raid 条款。旧原生样例与有限 SDK 的能力须分开评估。认证与传输由游戏负责。
+- 建议由本作宿主适配器独占 SQLite、引擎会话、快照、恢复和结算。单机可同进程；本地三模式下公开 `requests()`/`view()`/`submit()` 只接受 `player-1`，AI 请求由宿主内部驱动，完整权威事件、快照、记录和结算仍由可信宿主保密。若将来扩展联机，再由宿主校验身份、席位与请求有效性后提交指令，按观察者生成可见视图和事件 DTO；客户端只发选择，拒绝直接暴露 SDK 提交入口或完整快照。
 - GGF 流程接收自有 DTO 并驱动 UI，业务侧不传 Node、GF 静态引用、池对象或 PBE 内部类型。退出时释放订阅、关闭会话。恢复后验证重复结算不会二次写回。
 
 ## 测试门禁与更新策略
 
 1. 上游 [开发说明][构建] 列出构建命令并说明未检测到测试框架。main 树仅见一个 csproj，未见 GitHub Actions 工作流。没有证据表明存在强制 CI。迁移后建议先跑 Debug、Release 构建及 Godot 无头启动，再验证流程切换、池化事件、UI 缓存命中、退出重启。
-2. `samples/godot/README.md:16` 列出 `bash scripts/check-godot-sdk.sh` 与 `bash scripts/check-godot-sdk-export.sh`，后者覆盖 macOS 干净目录与 SQLite 缺失失败。建议在授权环境复跑，再对本作 macOS、Windows、Android 导出包验证类型反射、资源加载、数据库定位和单场战斗闭环。
-3. 建议记录上游 SHA、导入范围和本作补丁。升级独立提交，逐次比较框架、场景 UID、项目依赖和许可，门禁失败回退到上一固定版。保留 [根 MIT][许可] 的 NuoYan 及 [子项目许可][子许可] 的 GGF Contributors、Jiang Yin 声明与许可全文。第三方插件、素材和 PokemonEngine 分发权另核。
+2. B359 `docs/godot-sdk.md` 列出本地三模式的测试记录及 `bash scripts/check-godot-sdk.sh`、`bash scripts/check-godot-sdk-export.sh` 门禁，后者覆盖 macOS 干净目录与 SQLite 缺失失败。建议在授权环境复跑，再对本作 macOS、Windows、Android 导出包验证类型反射、资源加载、数据库定位和单场战斗闭环。
+3. 建议记录上游 SHA、导入范围和本作补丁。升级独立提交，逐次比较框架、场景 UID、项目依赖和许可，门禁失败回退到上一固定版。保留 [根 MIT][许可] 的 NuoYan 及 [子项目许可][子许可] 的 GGF Contributors、Jiang Yin 声明与许可全文。第三方插件、素材和 PokemonEngine 分发权另核；B359 文档声明了本地三模式测试记录，但在本作环境或公开发行版采用前仍须对目标平台和模式复验。
 4. 框架升级与运行时更新分开处理。[资源审计][热更] 记录 SHA256 校验、备份回退及部分包加载后无法即时卸载的限制。[程序集热更][设计] 属 Windows / Android 设计文档，首轮保留随应用发版，未核实可用前不启用远程代码更新。
 
 ## 未验证项
 
-本轮未执行构建、测试、导出或联网对战。4.8 API 与源生成器兼容、裁剪后反射、移动端渲染、SQLite 部署及宿主隔离仍需实测。未确认上游分支保护、发布承诺或私有流水线。
+本轮未执行构建、测试、导出或联网对战。4.8 API 与源生成器兼容、裁剪后反射、移动端渲染、SQLite 部署及宿主隔离仍需实测。B359 多打能力为文档核查，未在本作环境实测；未确认上游分支保护、发布承诺或私有流水线。
 
 ## 主要来源
 
